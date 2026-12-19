@@ -20,11 +20,60 @@ export default class ChatPanels {
 
     this.lastChatPanelIndex = -1;
     this.isAutoplaying = false;
+    this.wasAutoPaused = false;
+    this.tabIsVisible = document.visibilityState === 'visible';
+    this.isWithinViewPort = false;
     this.abortController = new AbortController();
 
     this.instantiateChatPanels();
 
     this.dom = this.buildDOM();
+
+    if (!this.params.behavior.hasNoAutoPause) {
+      this.setupVisibilityObserver();
+    }
+  }
+
+  /**
+   * Auto-pause chat when it is no longer visible and resume it when it becomes visible again.
+   */
+  setupVisibilityObserver() {
+    if (window.H5PEditor) {
+      return; // Should not autoplay in editor
+    }
+
+    this.visibilityObserver = new IntersectionObserver((entries) => {
+      this.isWithinViewPort = entries[0].isIntersecting;
+      this.updateAutoPause();
+    }, {
+      threshold: [0, 1],
+    });
+    this.visibilityObserver.observe(this.dom);
+
+    this.handleVisibilityChange = () => {
+      this.tabIsVisible = document.visibilityState === 'visible';
+      this.updateAutoPause();
+    };
+    document.addEventListener('visibilitychange', this.handleVisibilityChange);
+  }
+
+  /**
+   * Auto-pause the chat when it is no longer visible and resume it when it becomes visible again.
+   */
+  updateAutoPause() {
+    const isVisible = this.tabIsVisible && this.isWithinViewPort;
+
+    if (isVisible) {
+      if (this.wasAutoPaused) {
+        this.wasAutoPaused = false;
+        this.isAutoplaying = true;
+        this.showChatPanel(this.lastChatPanelIndex + 1, 0);
+      }
+    }
+    else if (this.isAutoplaying) {
+      this.wasAutoPaused = true;
+      this.stop();
+    }
   }
 
   /**
@@ -164,6 +213,8 @@ export default class ChatPanels {
    * Toggle autoplaying chat panels.
    */
   toggleAutoplay() {
+    this.wasAutoPaused = false;
+
     if (this.isAutoplaying) {
       this.stop();
     }
@@ -204,6 +255,9 @@ export default class ChatPanels {
    */
   destroy() {
     this.abortController.abort();
+    this.visibilityObserver?.unobserve(this.dom);
+    this.visibilityObserver?.disconnect();
+    document.removeEventListener('visibilitychange', this.handleVisibilityChange);
     window.clearTimeout(this.showChatPanelTimeout);
     window.cancelAnimationFrame(this.scrollToBottomRaf);
     this.isAutoplaying = false;

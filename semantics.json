@@ -182,6 +182,14 @@
         }
       },
       {
+        "name": "hasNoAutoPause",
+        "type": "boolean",
+        "label": "Deactivate auto-pause",
+        "importance": "low",
+        "default": false,
+        "description": "Prevents chat from pausing automatically if it gets hidden."
+      },
+      {
         "name": "sizing",
         "type": "select",
         "label": "Content sizing",

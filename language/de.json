@@ -99,6 +99,10 @@
           "description": "Wenn aktiviert, wird unten im Chat eine Playerleiste angezeigt, mit der die Nutzenden den Chat steuern können. Es empfiehlt sich, eine maximale oder feste Höhe für den Chat zu setzen, wenn die Playerleiste aktiviert ist."
         },
         {
+          "label": "Automatisches Pausieren deaktivieren",
+          "description": "Verhindert, dass der Chat automatisch pausiert, wenn er aus dem Sichtfeld verschwindet."
+        },
+        {
           "label": "Größe des Inhalts",
           "options": [
             {

@@ -99,6 +99,10 @@
           "description": "If enabled, a player bar will be shown at the bottom of the chat to allow the user to control the chat. It makes sense to set a maximum/fixed height for the chat if the player bar is enabled."
         },
         {
+          "label": "Deactivate auto-pause",
+          "description": "Prevents chat from pausing automatically if it gets hidden."
+        },
+        {
           "label": "Content sizing",
           "options": [
             {
