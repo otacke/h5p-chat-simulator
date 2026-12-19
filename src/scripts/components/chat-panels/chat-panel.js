@@ -105,6 +105,7 @@ export default class ChatPanel {
    * Show.
    */
   show() {
+    this.isCompleted = true;
     this.dom.classList.remove('display-none');
     this.params.globals.get('resize')();
 
@@ -129,6 +130,7 @@ export default class ChatPanel {
    * Hide.
    */
   hide() {
+    this.isCompleted = false;
     this.dom.classList.add('display-none');
   }
 
@@ -202,7 +204,14 @@ export default class ChatPanel {
     this.hide();
   }
 
+  /**
+   * Complete showing the message right away, unless it is already completely shown.
+   */
   complete() {
+    if (this.isCompleted) {
+      return; // Would be read by screen readers again
+    }
+
     window.clearTimeout(this.showWithTextTimeout);
     this.showWithText(this.params.message.text);
   }

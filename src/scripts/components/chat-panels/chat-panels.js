@@ -117,9 +117,9 @@ export default class ChatPanels {
 
     const nextIndex = index + 1;
     if (nextIndex >= this.chatPanels.length) {
+      this.isAutoplaying = false;
       this.callbacks.onEnded();
     }
-
 
     if (!this.isAutoplaying) {
       return;
