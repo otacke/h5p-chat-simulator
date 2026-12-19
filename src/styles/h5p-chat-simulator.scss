@@ -9,16 +9,11 @@ html {
   box-sizing: inherit;
 }
 
-// These are nice to have, but can cause trouble in the H5P editor
-// *:before, *:after {
-//   box-sizing: inherit;
-// }
-
 .h5p-chat-simulator {
-  background-color: var(--color-background);
-  color: var(--color-text);
+  background-color: var(--h5p-theme-ui-base);
+  color: var(--h5p-theme-text-primary);
 
   &.h5p-standalone {
-    padding: 1rem;
+    padding: var(--h5p-theme-spacing-s);
   }
 }

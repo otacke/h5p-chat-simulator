@@ -63,8 +63,6 @@ export default class ChatPanel {
     this.bubble = document.createElement('div');
     this.bubble.classList.add('h5p-chat-simulator-chat-bubble');
     this.bubble.classList.add(this.params.message.overrides.origin);
-    this.bubble.style.setProperty('--chat-panel-background-color', this.params.message.backgroundColor);
-    this.bubble.style.setProperty('--chat-panel-text-color', this.params.message.textColor);
 
     dom.appendChild(this.bubble);
 

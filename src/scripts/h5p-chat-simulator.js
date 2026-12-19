@@ -24,8 +24,6 @@ export default class ChatSimulator extends H5P.EventDispatcher {
 
     this.params = this.sanitizeParams(params);
 
-    this.params.visuals = this.addContrastColors(this.params.visuals);
-
     this.params.messages = this.rearrangeMessageOrigins(this.params.messages);
     this.params.messages = this.setMessageGlobals(this.params.messages, this.params.visuals);
 
@@ -103,17 +101,20 @@ export default class ChatSimulator extends H5P.EventDispatcher {
   }
 
   /**
-   * Add contrast colors to visuals.
-   * @param {object} visualsOriginal Original visuals object.
-   * @returns {object} Visuals with contrast colors added.
+   * Pass custom colors set by the author to CSS. Theme colors are the defaults in CSS.
    */
-  addContrastColors(visualsOriginal) {
-    const visuals = { ...visualsOriginal };
+  applyCustomColors() {
+    if (this.params.visuals.useH5PTheme) {
+      return;
+    }
 
-    visuals.left.colorText = getDefaultContrastColor(visuals.left?.colorBackgroundDefault);
-    visuals.right.colorText = getDefaultContrastColor(visuals.right?.colorBackgroundDefault);
+    ['left', 'right'].forEach((side) => {
+      const backgroundColor = this.params.visuals[side].colorBackgroundDefault;
+      const textColor = getDefaultContrastColor(backgroundColor);
 
-    return visuals;
+      this.wrapper.style.setProperty(`--chat-simulator-${side}-background-color`, backgroundColor);
+      this.wrapper.style.setProperty(`--chat-simulator-${side}-text-color`, textColor);
+    });
   }
 
   /**
@@ -144,16 +145,14 @@ export default class ChatSimulator extends H5P.EventDispatcher {
   /**
    * Set globals message values based on visuals.
    * @param {object[]} messages Messages.
-   * @param {object} visuals Visuals object containing colors for origins.
-   * @returns {object[]} Messages with background and text colors set.
+   * @param {object} visuals Visuals object containing icon images and user names for origins.
+   * @returns {object[]} Messages with icon images and user names set.
    */
   setMessageGlobals(messages, visuals) {
     return messages.map((messageOriginal) => {
       const message = { ...messageOriginal };
 
-      message.backgroundColor = message.backgroundColor ?? visuals[message.overrides.origin].colorBackgroundDefault;
       message.iconImage = message.iconImage ?? visuals[message.overrides.origin].iconImage;
-      message.textColor = message.textColor ?? visuals[message.overrides.origin].colorText;
       message.userName = message.authorName ?? visuals[message.overrides.origin].userName;
 
       return message;
@@ -177,6 +176,8 @@ export default class ChatSimulator extends H5P.EventDispatcher {
   attach($wrapper) {
     this.wrapper = $wrapper.get(0);
     this.wrapper.classList.add('h5p-chat-simulator');
+    this.wrapper.classList.add('h5p-theme');
+    this.applyCustomColors();
 
     if (!document.body.contains(screenreaderDOM)) {
       document.body.append(screenreaderDOM);

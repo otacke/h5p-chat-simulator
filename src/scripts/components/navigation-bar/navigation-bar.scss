@@ -1,37 +1,37 @@
 .h5p-chat-simulator-navigation-bar {
   align-items: center;
-  background-color: var(--color-background);
-  box-shadow: 10px 10px 30px var(--color-shadow-light);
+  background-color: var(--h5p-theme-ui-base);
+  box-shadow: var(--h5p-theme-spacing-xs) var(--h5p-theme-spacing-xs) var(--h5p-theme-spacing-l) var(--color-shadow-light);
   box-sizing: border-box;
-  column-gap: 1.25rem;
+  column-gap: var(--h5p-theme-font-size-xl);
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
   justify-content: center;
   overflow: hidden;
-  padding: 0.5em;
-  row-gap: 0.25rem;
+  padding: var(--h5p-theme-spacing-xxs);
+  row-gap: calc(0.5 * var(--h5p-theme-spacing-xxs));
 
   .toolbar-buttons {
     display: flex;
     flex-direction: row;
     flex-grow: 0;
     flex-shrink: 1;
+    gap: var(--h5p-theme-spacing-xxs);
 
     .toolbar-button {
-      color: var(--color-primary);
+      color: var(--h5p-theme-main-cta-base);
       position: relative;
 
       &::before {
         font-family: "H5PFontAwesome4", sans-serif;
-        font-size: 1.15em;
-        height: 1.15em;
+        font-size: var(--h5p-theme-font-size-xl);
+        height: var(--h5p-theme-font-size-xl);
         left: 50%;
-        margin-left: -0.575em;
-        margin-top: -0.575em;
         position: absolute;
         top: 50%;
-        width: 1.15em;
+        transform: translate(-50%, -50%);
+        width: var(--h5p-theme-font-size-xl);
       }
 
       &.toolbar-button-forward-step {
@@ -47,7 +47,7 @@
 
         &.toolbar-button-active {
           &:not(.toolbar-button-disabled) {
-            background-color: var(--color-primary-5);
+            background-color: var(--h5p-theme-contrast-cta-light);
           }
 
           &::before {

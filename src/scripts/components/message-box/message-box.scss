@@ -1,16 +1,10 @@
 .message-box {
-  --color-hint-message-background: rgb(245, 232, 213);
-  --color-hint-message-border: rgb(238, 221, 85);
-  --color-hint-message-text: rgb(144, 84, 20);
-  --font-size: 0.8rem;
-
-
-  background-color: var(--color-hint-message-background);
-  border: 1px solid var(--color-hint-message-border);
+  background-color: var(--h5p-theme-feedback-neutral-third);
+  border: 1px solid var(--h5p-theme-feedback-neutral-main);
   box-sizing: border-box;
-  color: var(--color-hint-message-text);
-  font-size: var(--font-size);
-  padding: min(var(--font-size), 1rem);
+  color: var(--h5p-theme-feedback-neutral-secondary);
+  font-size: var(--h5p-theme-font-size-s);
+  padding: var(--h5p-theme-spacing-xs);
 
   .message-box-message {
     margin: 0;

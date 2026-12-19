@@ -45,6 +45,9 @@
       "label": "Visuelles",
       "fields": [
         {
+          "label": "Verwende H5P-Theme"
+        },
+        {
           "label": "Linke Seite (Empfänger)",
           "fields": [
             {

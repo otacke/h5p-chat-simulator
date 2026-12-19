@@ -70,6 +70,13 @@
     "label": "Visuals",
     "fields": [
       {
+        "name": "useH5PTheme",
+        "type": "boolean",
+        "label": "Use H5P Theme",
+        "importance": "low",
+        "default": true
+      },
+      {
         "name": "left",
         "type": "group",
         "importance": "low",

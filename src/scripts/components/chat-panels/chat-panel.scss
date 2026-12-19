@@ -9,11 +9,11 @@
   flex-direction: column;
 
   .h5p-chat-simulator-chat-bubble {
-    --box-shadow: .125rem .125rem .25rem rgba(0, 0, 0, .2);
-    --font-size: 1rem;
-    --icon-gap: 0.5rem;
-    --icon-size: 2rem;
-    --vertical-offset: 1rem;
+    --box-shadow: calc(.125 * var(--h5p-theme-spacing-s)) calc(.125 * var(--h5p-theme-spacing-s)) calc(.25 * var(--h5p-theme-spacing-s)) color-mix(in srgb, var(--h5p-theme-text-primary) 40%, transparent);
+    --font-size: var(--h5p-theme-font-size-m);
+    --icon-gap: var(--h5p-theme-spacing-xxs);
+    --icon-size: var(--h5p-theme-spacing-l);
+    --vertical-offset: var(--h5p-theme-spacing-s);
 
     background-color: var(--chat-panel-background-color);
     box-shadow: var(--box-shadow);
@@ -24,7 +24,7 @@
     margin-bottom: var(--vertical-offset);
     margin-inline: calc(var(--icon-size) + var(--icon-gap));
     overflow-wrap: anywhere;
-    padding: min(calc(var(--font-size) / 2), 1rem) min(var(--font-size), 1rem);
+    padding: min(calc(var(--font-size) / 2), var(--h5p-theme-spacing-s)) min(var(--font-size), var(--h5p-theme-spacing-s));
     position: relative;
     text-align: left;
     width: fit-content;
@@ -70,7 +70,7 @@
       background-image: var(--chat-panel-icon-image);
       background-repeat: no-repeat;
       background-size: cover;
-      border: 1px solid rgba(0, 0, 0, 0);
+      border: 1px solid transparent;
       border-radius: 100%;
       box-shadow: var(--box-shadow);
       color: var(--chat-panel-text-color);
@@ -87,7 +87,10 @@
     }
 
     &.left {
-      border-radius: 1rem 1rem 1rem 0;
+      --chat-panel-background-color: var(--chat-simulator-left-background-color, var(--h5p-theme-alternative-light));
+      --chat-panel-text-color: var(--chat-simulator-left-text-color, var(--h5p-theme-text-primary));
+
+      border-radius: var(--h5p-theme-border-radius-large) var(--h5p-theme-border-radius-large) var(--h5p-theme-border-radius-large) 0;
 
       &::before {
         left: calc(-1 * (var(--icon-size) + var(--icon-gap)));
@@ -95,8 +98,11 @@
     }
 
     &.right {
+      --chat-panel-background-color: var(--chat-simulator-right-background-color, var(--h5p-theme-main-cta-base));
+      --chat-panel-text-color: var(--chat-simulator-right-text-color, var(--h5p-theme-contrast-cta));
+
       align-self: flex-end;
-      border-radius: 1rem 1rem 0 1rem;
+      border-radius: var(--h5p-theme-border-radius-large) var(--h5p-theme-border-radius-large) 0 var(--h5p-theme-border-radius-large);
 
       &::before {
         right: calc(-1 * (var(--icon-size) + var(--icon-gap)));

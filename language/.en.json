@@ -45,6 +45,9 @@
       "label": "Visuals",
       "fields": [
         {
+          "label": "Use H5P Theme"
+        },
+        {
           "label": "Left side (receiver)",
           "fields": [
             {

@@ -8,7 +8,7 @@
 
     &.could-have-scrollbar {
       overflow-y: auto;
-      padding-right: 1rem;
+      padding-right: 1rem; /* No theme variable, as this is for the scrollbar */
       scrollbar-gutter: stable;
     }
 
