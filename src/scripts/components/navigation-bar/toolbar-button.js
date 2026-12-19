@@ -1,7 +1,7 @@
 import Util from '@services/util.js';
 import './toolbar-button.scss';
 
-/* * @constant {string} DEFAULT_TOOLTIP_POSITION Default tooltip position for H5P.Tooltip. */
+/** @constant {string} DEFAULT_TOOLTIP_POSITION Default tooltip position for H5P.Tooltip. */
 const DEFAULT_TOOLTIP_POSITION = 'top';
 
 export default class ToolbarButton {
@@ -104,8 +104,7 @@ export default class ToolbarButton {
     };
     this.button.addEventListener('click', this.clickHandler);
 
-    // TODO: Use once H5P Group has updated their H5P integrations. Too much trouble otherwise.
-    // H5P.Tooltip(this.button, { position: DEFAULT_TOOLTIP_POSITION });
+    H5P.Tooltip(this.button, { position: DEFAULT_TOOLTIP_POSITION });
   }
 
   /**
