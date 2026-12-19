@@ -82,7 +82,7 @@ export default class ChatSimulator extends H5P.EventDispatcher {
       .map((message) => {
         // Sanitize message text
         if (typeof message.text !== 'string' || message.text.trim() === '') {
-          message.text = this.dictionary.get('l10n.emptyMessage');
+          message.text = params.l10n.emptyMessage; // Dictionary is not available yet
         }
 
         // Sanitize message overrides
