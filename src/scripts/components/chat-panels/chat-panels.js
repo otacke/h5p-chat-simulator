@@ -20,6 +20,7 @@ export default class ChatPanels {
 
     this.lastChatPanelIndex = -1;
     this.isAutoplaying = false;
+    this.abortController = new AbortController();
 
     this.instantiateChatPanels();
 
@@ -82,7 +83,7 @@ export default class ChatPanels {
    * Scroll to the bottom of the chat panels container.
    */
   scrollToBottom() {
-    window.requestAnimationFrame(() => {
+    this.scrollToBottomRaf = window.requestAnimationFrame(() => {
       this.dom.scrollTop = this.dom.scrollHeight;
     });
   }
@@ -140,7 +141,7 @@ export default class ChatPanels {
     Util.callOnceVisible(this.dom, () => {
       this.isAutoplaying = true;
       this.showChatPanel(this.lastChatPanelIndex + 1, 0);
-    });
+    }, { signal: this.abortController.signal });
   }
 
   /**
@@ -196,5 +197,19 @@ export default class ChatPanels {
     });
 
     this.dummyMessage.classList.toggle('display-none', false);
+  }
+
+  /**
+   * Destroy the chat panels and clean up pending work.
+   */
+  destroy() {
+    this.abortController.abort();
+    window.clearTimeout(this.showChatPanelTimeout);
+    window.cancelAnimationFrame(this.scrollToBottomRaf);
+    this.isAutoplaying = false;
+
+    this.chatPanels.forEach((chatPanel) => {
+      chatPanel.destroy();
+    });
   }
 }

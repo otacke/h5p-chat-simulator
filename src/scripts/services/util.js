@@ -31,6 +31,7 @@ export default class Util {
    * @param {HTMLElement} dom DOM element to wait for.
    * @param {function} callback Function to call once DOM element is visible.
    * @param {object} [options] IntersectionObserver options.
+   * @param {AbortSignal} [options.signal] Signal to cancel the observation, e.g. on destroy.
    * @returns {IntersectionObserver} Promise for IntersectionObserver.
    */
   static async callOnceVisible(dom, callback, options = {}) {
@@ -39,20 +40,27 @@ export default class Util {
     }
 
     options.threshold = options.threshold || 0;
+    const signal = options.signal;
 
     return await new Promise((resolve) => {
       // iOS is behind ... Again ...
-      const idleCallback = window.requestIdleCallback ?
-        window.requestIdleCallback :
-        window.requestAnimationFrame;
+      const idleCallback = window.requestIdleCallback ?? window.requestAnimationFrame;
 
       idleCallback(() => {
+        if (signal?.aborted) {
+          resolve(null);
+          return;
+        }
+
+        const stop = (dom) => {
+          observer.unobserve(dom);
+          observer.disconnect();
+        };
+
         // Get started once visible and ready
         const observer = new IntersectionObserver((entries) => {
           if (entries[0].isIntersecting) {
-            observer.unobserve(dom);
-            observer.disconnect();
-
+            stop(dom);
             callback();
           }
         }, {
@@ -60,6 +68,12 @@ export default class Util {
           threshold: options.threshold,
         });
         observer.observe(dom);
+
+        if (signal) {
+          signal.addEventListener('abort', () => {
+            stop(dom);
+          }, { once: true });
+        }
 
         resolve(observer);
       });

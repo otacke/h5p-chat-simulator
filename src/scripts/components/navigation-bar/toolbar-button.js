@@ -83,7 +83,7 @@ export default class ToolbarButton {
       );
     }
 
-    this.button.addEventListener('click', (event) => {
+    this.clickHandler = (event) => {
       if (this.disabled) {
         return;
       }
@@ -101,7 +101,8 @@ export default class ToolbarButton {
           id: this.params.id,
         },
       );
-    });
+    };
+    this.button.addEventListener('click', this.clickHandler);
 
     // TODO: Use once H5P Group has updated their H5P integrations. Too much trouble otherwise.
     // H5P.Tooltip(this.button, { position: DEFAULT_TOOLTIP_POSITION });
@@ -341,5 +342,12 @@ export default class ToolbarButton {
    */
   isCloaked() {
     return this.button.classList.contains('toolbar-button-cloak');
+  }
+
+  /**
+   * Destroy the button and clean up event listeners.
+   */
+  destroy() {
+    this.button.removeEventListener('click', this.clickHandler);
   }
 }

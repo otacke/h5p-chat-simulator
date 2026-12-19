@@ -147,4 +147,13 @@ export default class Main {
       this.toggleAutoplay();
     }
   }
+
+  /**
+   * Destroy the main component and clean up.
+   */
+  destroy() {
+    this.chatPanels?.destroy();
+    this.navigationBar?.destroy();
+    this.dom.remove();
+  }
 }

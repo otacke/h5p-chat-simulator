@@ -208,4 +208,11 @@ export default class ChatPanel {
     window.clearTimeout(this.showWithTextTimeout);
     this.showWithText(this.params.message.text);
   }
+
+  /**
+   * Destroy the chat panel and clean up pending work.
+   */
+  destroy() {
+    window.clearTimeout(this.showWithTextTimeout);
+  }
 }

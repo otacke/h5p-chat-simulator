@@ -5,9 +5,8 @@ export default class NavigationBar {
 
   constructor(params = {}) {
     this.params = params;
-
     this.buttons = {};
-
+    this.handleKeydown = this.handleKeydown.bind(this);
     this.dom = this.buildDOM();
 
     this.initializeButtonTabOrder();
@@ -36,9 +35,7 @@ export default class NavigationBar {
       dom.classList.add('display-none');
     }
 
-    dom.addEventListener('keydown', (event) => {
-      this.handleKeydown(event);
-    });
+    dom.addEventListener('keydown', this.handleKeydown);
 
     this.buttonsContainer = document.createElement('div');
     this.buttonsContainer.classList.add('toolbar-buttons');
@@ -184,6 +181,17 @@ export default class NavigationBar {
   reset() {
     this.params.buttons.forEach((button) => {
       this.buttons[button.id].force(button.active ?? false, { noCallback: true } );
+    });
+  }
+
+  /**
+   * Destroy the navigation bar and clean up event listeners.
+   */
+  destroy() {
+    this.dom.removeEventListener('keydown', this.handleKeydown);
+
+    Object.values(this.buttons).forEach((button) => {
+      button.destroy();
     });
   }
 }

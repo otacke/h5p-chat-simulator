@@ -197,4 +197,12 @@ export default class ChatSimulator extends H5P.EventDispatcher {
   resetTask() {
     this.main.reset();
   }
+
+  /**
+   * Destroy the chat simulator and clean up pending work and event listeners.
+   */
+  destroy() {
+    this.main?.destroy();
+    this.wrapper.classList.remove('h5p-chat-simulator');
+  }
 }
