@@ -76,7 +76,7 @@ export default class ChatSimulator extends H5P.EventDispatcher {
     }
 
     if (params.behaviour.startBehavior === 'manually') {
-      params.behaviour.showNavigationBar = true;
+      params.behaviour.showPlayerBar = true;
     }
 
     params.messages = params.messages
