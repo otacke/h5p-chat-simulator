@@ -90,11 +90,10 @@ export default class Util {
       return '';
     }
 
-    let text = decode(html);
-    const div = document.createElement('div');
-    div.innerHTML = text;
-    text = div.textContent || div.innerText || '';
+    // Template content is inert, so scripts and event handlers in the HTML are not executed while parsing
+    const template = document.createElement('template');
+    template.innerHTML = decode(html);
 
-    return text;
+    return template.content.textContent;
   }
 }
