@@ -206,6 +206,7 @@ export default class ChatPanels {
    */
   stop() {
     this.isAutoplaying = false;
+    window.clearTimeout(this.showChatPanelTimeout);
     this.completeCurrentChatPanel();
   }
 
