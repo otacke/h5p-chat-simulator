@@ -66,7 +66,7 @@ export default class ChatSimulator extends H5P.EventDispatcher {
     if (params.behaviour.sizing === 'grow') {
       delete params.behaviour.fixedHeight;
     }
-    if (params.behaviour.sizing === 'fixed') {
+    if (params.behaviour.sizing === 'fix') {
       delete params.behaviour.maxHeight;
     }
     if (params.behaviour.maxHeight === '0') {
