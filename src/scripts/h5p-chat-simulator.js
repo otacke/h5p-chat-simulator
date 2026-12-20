@@ -205,5 +205,6 @@ export default class ChatSimulator extends H5P.EventDispatcher {
   destroy() {
     this.main?.destroy();
     this.wrapper.classList.remove('h5p-chat-simulator');
+    this.trigger('resize');
   }
 }

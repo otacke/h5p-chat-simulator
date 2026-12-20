@@ -104,7 +104,7 @@ export default class ToolbarButton {
     };
     this.button.addEventListener('click', this.clickHandler);
 
-    H5P.Tooltip(this.button, { position: DEFAULT_TOOLTIP_POSITION });
+    this.tooltip = H5P.Tooltip(this.button, { position: DEFAULT_TOOLTIP_POSITION });
   }
 
   /**
@@ -348,5 +348,6 @@ export default class ToolbarButton {
    */
   destroy() {
     this.button.removeEventListener('click', this.clickHandler);
+    this.tooltip.remove();
   }
 }
