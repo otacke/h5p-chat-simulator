@@ -1,17 +1,14 @@
 @use "@styles/colors.css";
 @use "@styles/icons.css";
 
-html {
-  box-sizing: border-box;
-}
-
-* {
-  box-sizing: inherit;
-}
-
 .h5p-chat-simulator {
   background-color: var(--h5p-theme-ui-base);
+  box-sizing: border-box;
   color: var(--h5p-theme-text-primary);
+
+  * {
+    box-sizing: inherit;
+  }
 
   &.h5p-standalone {
     padding: var(--h5p-theme-spacing-s);
