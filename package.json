@@ -38,8 +38,7 @@
     "webpack-cli": "^7.3.3"
   },
   "dependencies": {
-    "color": "^5.0.3",
-    "he": "^2.0.0"
+    "color": "^5.0.3"
   },
   "browserslist": "> 0.5%, last 3 versions, Firefox ESR, not dead"
 }
